@@ -1,6 +1,6 @@
 {
-"date": "2026-11-29",
-"revision": "7de980e71a",
+"date": "2026-12-01",
+"revision": "229b0fef85",
 "data": [
 {
 "file": "en-US/browser/branding/official/brand.ftl",
@@ -164,7 +164,7 @@
 },
 {
 "file": "en-US/browser/browser/fxviewTabList.ftl",
-"count": 33
+"count": 34
 },
 {
 "file": "en-US/browser/browser/genai.ftl",
@@ -177,6 +177,10 @@
 {
 "file": "en-US/browser/browser/ipProtection.ftl",
 "count": 194
+},
+{
+"file": "en-US/browser/browser/jumpLists.ftl",
+"count": 4
 },
 {
 "file": "en-US/browser/browser/linuxDesktopEntry.ftl",
@@ -204,7 +208,7 @@
 },
 {
 "file": "en-US/browser/browser/newtab/onboarding.ftl",
-"count": 336
+"count": 338
 },
 {
 "file": "en-US/browser/browser/openTabs.ftl",
@@ -256,7 +260,7 @@
 },
 {
 "file": "en-US/browser/browser/preferences/clearSiteData.ftl",
-"count": 10
+"count": 2
 },
 {
 "file": "en-US/browser/browser/preferences/colors.ftl",
@@ -268,7 +272,7 @@
 },
 {
 "file": "en-US/browser/browser/preferences/containers.ftl",
-"count": 16
+"count": 15
 },
 {
 "file": "en-US/browser/browser/preferences/fonts.ftl",
@@ -284,11 +288,11 @@
 },
 {
 "file": "en-US/browser/browser/preferences/languages.ftl",
-"count": 21
+"count": 20
 },
 {
 "file": "en-US/browser/browser/preferences/moreFromMozilla.ftl",
-"count": 26
+"count": 20
 },
 {
 "file": "en-US/browser/browser/preferences/permissions.ftl",
@@ -296,7 +300,7 @@
 },
 {
 "file": "en-US/browser/browser/preferences/preferences.ftl",
-"count": 720
+"count": 691
 },
 {
 "file": "en-US/browser/browser/preferences/selectBookmark.ftl",
@@ -460,11 +464,7 @@
 },
 {
 "file": "en-US/browser/chrome/browser/sitePermissions.properties",
-"count": 40
-},
-{
-"file": "en-US/browser/chrome/browser/taskbar.properties",
-"count": 7
+"count": 41
 },
 {
 "file": "en-US/browser/chrome/browser/uiDensity.properties",
@@ -511,8 +511,8 @@
 "count": 57
 },
 {
-"file": "en-US/devtools/client/animationinspector.properties",
-"count": 30
+"file": "en-US/devtools/client/animation-inspector.ftl",
+"count": 27
 },
 {
 "file": "en-US/devtools/client/application.ftl",
@@ -535,8 +535,12 @@
 "count": 22
 },
 {
+"file": "en-US/devtools/client/debugger.ftl",
+"count": 67
+},
+{
 "file": "en-US/devtools/client/debugger.properties",
-"count": 352
+"count": 250
 },
 {
 "file": "en-US/devtools/client/device.ftl",
@@ -687,18 +691,6 @@
 "count": 75
 },
 {
-"file": "en-US/dom/chrome/accessibility/mac/accessible.properties",
-"count": 50
-},
-{
-"file": "en-US/dom/chrome/accessibility/unix/accessible.properties",
-"count": 15
-},
-{
-"file": "en-US/dom/chrome/accessibility/win/accessible.properties",
-"count": 21
-},
-{
 "file": "en-US/dom/chrome/appstrings.properties",
 "count": 40
 },
@@ -765,6 +757,10 @@
 {
 "file": "en-US/dom/dom/XMLPrettyPrint.ftl",
 "count": 2
+},
+{
+"file": "en-US/dom/dom/accessible.ftl",
+"count": 50
 },
 {
 "file": "en-US/dom/dom/deprecations.ftl",
@@ -1256,7 +1252,7 @@
 },
 {
 "file": "en-US/toolkit/toolkit/preferences/preferences.ftl",
-"count": 23
+"count": 22
 },
 {
 "file": "en-US/toolkit/toolkit/printing/printDialogs.ftl",
