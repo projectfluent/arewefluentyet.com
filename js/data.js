@@ -100,6 +100,10 @@ async function prepare_data(url) {
     }
   }
 
+  // First and last dates with actual data, before any padding is added.
+  let first_date = all_labels.length ? all_labels[0] : null;
+  let last_date = all_labels.length ? all_labels[all_labels.length - 1] : null;
+
   // Add an artificial label on the far right to make the last data label in non-dashboard mode
   // not be clipped.
   // We'll make it ~6% of the chart.
@@ -301,6 +305,8 @@ async function prepare_data(url) {
   }
 
   return {
+    first_date: first_date,
+    last_date: last_date,
     all_labels: all_labels,
     month_labels: month_labels,
     data: {
