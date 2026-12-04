@@ -56,7 +56,7 @@ async function main() {
   window.addEventListener("resize", updateAspectMode);
 }
 
-function create_chart(selector, { all_labels, data }) {
+function create_chart(selector, { data }) {
   // This hack allows us to draw shadow for the circles
   let draw = Chart.controllers.line.prototype.draw;
   Chart.controllers.line = Chart.controllers.line.extend({
@@ -82,7 +82,7 @@ function create_chart(selector, { all_labels, data }) {
   });
 
   let ctx = document.querySelector(selector).getContext("2d");
-  return get_chart(ctx, data, all_labels);
+  return get_chart(ctx, data);
 }
 
 const DAY = 1000 * 60 * 60 * 24;
@@ -119,17 +119,17 @@ function setupRangeSelector(chart, firstDate, lastDate) {
     button.textContent = range.label;
     button.dataset.range = range.id;
     button.addEventListener("click", () => {
-      selectRange(chart, firstDate, lastDate, range);
+      selectRange(chart, lastDate, range);
       updateRangeUrl(range);
     });
     container.appendChild(button);
   }
   container.hidden = false;
 
-  selectRange(chart, firstDate, lastDate, active);
+  selectRange(chart, lastDate, active);
 }
 
-function selectRange(chart, firstDate, lastDate, range) {
+function selectRange(chart, lastDate, range) {
   let min, max;
   if (range.days !== null) {
     let rangeMs = range.days * DAY;
@@ -139,14 +139,13 @@ function selectRange(chart, firstDate, lastDate, range) {
     max = new Date(lastDate.getTime() + Math.round(rangeMs * 0.06));
   }
 
-  for (let axis of chart.options.scales.xAxes) {
-    axis.ticks.min = min;
-    axis.ticks.max = max;
-    axis.time.unit = range.unit;
-    // Use a compact format for months to avoid overlapping labels on small
-    // screens.
-    axis.time.displayFormats = { month: "MMM YY" };
-  }
+  let axis = chart.options.scales.xAxes[0];
+  axis.ticks.min = min;
+  axis.ticks.max = max;
+  axis.time.unit = range.unit;
+  // Use a compact format for months to avoid overlapping labels on small
+  // screens.
+  axis.time.displayFormats = { month: "MMM YY" };
   chart.update();
 
   for (let button of document.querySelectorAll("#range-selector button")) {

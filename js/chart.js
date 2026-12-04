@@ -1,4 +1,46 @@
-function get_chart(ctx, data, all_labels) {
+// Like the built-in "index" hover mode, but only considers points inside the
+// chart area. When a range is selected, points before the start of the range
+// are still part of the data, and could otherwise be picked when hovering near
+// the left edge of the chart.
+function indexInAreaMode(chart, e) {
+  // Chart events already carry the position relative to the canvas.
+  let position = e.native
+    ? { x: e.x, y: e.y }
+    : Chart.helpers.getRelativePosition(e, chart.chart);
+  let area = chart.chartArea;
+  let visible = chart.data.datasets
+    .map((dataset, i) => i)
+    .filter((i) => chart.isDatasetVisible(i));
+  if (!visible.length) {
+    return [];
+  }
+
+  // All datasets share the same x values, so the first one is enough to find
+  // the nearest index.
+  let nearest = null;
+  let minDistance = Infinity;
+  chart.getDatasetMeta(visible[0]).data.forEach((element, index) => {
+    let x = element._view.x;
+    if (x < area.left || x > area.right) {
+      return;
+    }
+    let distance = Math.abs(position.x - x);
+    if (distance < minDistance) {
+      minDistance = distance;
+      nearest = index;
+    }
+  });
+  if (nearest === null) {
+    return [];
+  }
+
+  return visible
+    .map((i) => chart.getDatasetMeta(i).data[nearest])
+    .filter((element) => element && !element._view.skip);
+}
+
+function get_chart(ctx, data) {
+  Chart.Interaction.modes.indexInArea = indexInAreaMode;
   return new Chart(ctx, {
     data: data,
     options: {
@@ -43,7 +85,6 @@ function get_chart(ctx, data, all_labels) {
               unit: "quarter",
               stepSize: 1,
             },
-            labels: all_labels,
             ticks: {
               lineHeight: 2.4,
               fontStyle: State.theme.main.font.weight,
@@ -55,23 +96,13 @@ function get_chart(ctx, data, all_labels) {
               display: false,
             },
           },
-          {
-            display: false,
-            id: "background-x-axis",
-            type: "time",
-            time: {
-              unit: "quarter",
-              stepSize: 1,
-            },
-          },
         ],
       },
       tooltips: {
         enabled: false,
       },
       hover: {
-        mode: "index",
-        axis: "x",
+        mode: "indexInArea",
         intersect: false,
         animationDuration: 0,
         onHover: function (event, elements) {

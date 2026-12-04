@@ -132,7 +132,7 @@ async function prepare_data(url) {
       borderWidth: 0,
       borderColor: "rgb(0,0,0,0)",
       yAxisID: "main-y-axis",
-      xAxisID: "background-x-axis",
+      xAxisID: "main-x-axis",
       data: all_points[category],
       datalabels: datalabels,
       pointRadius: 0,
@@ -143,7 +143,6 @@ async function prepare_data(url) {
   return {
     first_date: first_date,
     last_date: last_date,
-    all_labels: all_labels,
     data: {
       labels: all_labels,
       datasets: datasets,
