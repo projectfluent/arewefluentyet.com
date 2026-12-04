@@ -1,4 +1,3 @@
-const isDashboard = new URL(document.location).searchParams.has("dashboard");
 const activeMilestone = new URL(document.location).searchParams.get(
   "milestone"
 );
@@ -10,27 +9,21 @@ const State = {
       name: "browser.xhtml",
       title: "Strings loaded in browser.xhtml",
       categories: ["dtd", "ftl"],
-      skipInDashboard: [],
       categoriesBar: [null, 1],
-      monthIntervals: 3,
     },
     {
       code: "M2",
       name: "startup",
       title: "Strings loaded during startup",
       categories: ["dtd", "properties", "ftl"],
-      skipInDashboard: [],
       categoriesBar: [0, 2],
-      monthIntervals: 2,
     },
     {
       code: "M3",
       name: "firefox",
       title: "Strings available in Firefox",
       categories: ["ini", "inc", "dtd", "properties", "ftl"],
-      skipInDashboard: ["ini", "inc"],
       categoriesBar: [2, 4],
-      monthIntervals: 6,
     },
   ],
   currentMilestone: "M3",
@@ -38,7 +31,6 @@ const State = {
   milestonesStatus: [null, null, null],
   aspectMode: null,
   sizeMode: "large",
-  dashboard: isDashboard,
   theme: {
     main: {
       font: {
@@ -267,36 +259,10 @@ const Page = {
     link.setAttribute("href", `list.html?milestone=${State.activeMilestone}`);
   },
   getCategories() {
-    let activeMilestone = Page.getActiveMilestone();
-    let categories = activeMilestone.categories;
-    if (State.dashboard) {
-      categories = categories.filter(
-        (cat) => !activeMilestone.skipInDashboard.includes(cat)
-      );
-    }
-    return categories;
+    return Page.getActiveMilestone().categories;
   },
   getCategoriesBar() {
-    let activeMilestone = Page.getActiveMilestone();
-    let categoriesBar = activeMilestone.categoriesBar.slice();
-    if (State.dashboard) {
-      for (let idx in activeMilestone.categories) {
-        let category = activeMilestone.categories[idx];
-        if (activeMilestone.skipInDashboard.includes(category)) {
-          if (categoriesBar[0] >= idx) {
-            categoriesBar[0]--;
-            categoriesBar[1]--;
-          }
-        }
-      }
-    }
-    return categoriesBar;
-  },
-  getTitlePosition(aspectMode = State.aspectMode, sizeMode = State.sizeMode) {
-    return State.dashboard &&
-      (sizeMode == "large" || aspectMode == "heightLimited")
-      ? "left"
-      : "top";
+    return Page.getActiveMilestone().categoriesBar.slice();
   },
   getTitleFontSize(aspectMode = State.aspectMode, sizeMode = State.sizeMode) {
     return State.theme.title.font.size.large;
@@ -335,21 +301,6 @@ const Page = {
   },
 };
 
-function layout() {
-  let side = document.getElementById("side");
-  let footer = document.getElementById("footer");
-
-  let desc = document.getElementById("desc");
-
-  if (State.dashboard) {
-    side.prepend(desc);
-    document.body.classList.add("dashboard");
-  } else {
-    footer.prepend(desc);
-    document.body.classList.remove("dashboard");
-  }
-}
-
 function updateAspectMode() {
   let vwRatio = window.innerWidth / window.innerHeight;
   let vmin = Math.min(window.innerWidth, window.innerHeight);
@@ -377,10 +328,6 @@ function updateAspectMode() {
 
 function updateChart(aspectMode, sizeMode) {
   for (var x in State.charts) {
-    State.charts[x].options.title.position = Page.getTitlePosition(
-      aspectMode,
-      sizeMode
-    );
     State.charts[x].options.scales.yAxes[0].ticks.padding =
       Page.getYAxisPadding(aspectMode, sizeMode);
     State.charts[x].update();

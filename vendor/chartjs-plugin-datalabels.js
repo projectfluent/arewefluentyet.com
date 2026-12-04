@@ -532,12 +532,8 @@ function drawTextLine(ctx, text, cfg) {
 		if (text[0] == "!") {
 			let label = text.substr(4, text.indexOf('|') - 4);
 			let value = text.substr(text.indexOf('|') + 1);
-			if (isNaN(label)) {
-			  ctx.fillText(`\u2B24 ${label}: ${value}`, x, y, w);
-			} else {
-			  ctx.fillText(`\u2B24 ${value}`, x, y, w);
-			}
-			let category = isNaN(label) ? getCategoryForLabel(label) : Page.getCategories()[label];
+			ctx.fillText(`\u2B24 ${label}: ${value}`, x, y, w);
+			let category = getCategoryForLabel(label);
 			let color = State.theme.categories.colors[category];
 			ctx.fillStyle = color;
 			ctx.fillText("\u2B24", x, y, w);

@@ -40,7 +40,6 @@ async function main() {
     ]);
   }
 
-  layout();
   updateAspectMode();
 
   let ms = Page.getActiveMilestone();
@@ -48,23 +47,16 @@ async function main() {
   let chart = create_chart("#main-chart > canvas", chartData);
   State.charts.push(chart);
 
-  if (!State.dashboard) {
-    setupRangeSelector(chart, chartData.first_date, chartData.last_date);
-  }
+  setupRangeSelector(chart, chartData.first_date, chartData.last_date);
 
   //Page.updateMilestones();
   //Page.setListLinkTarget();
-
-  if (State.dashboard) {
-    //updateAspectMode();
-    //await new Promise((resolve) => setTimeout(resolve, 1000));
-  }
 
   document.body.style.display = "block";
   window.addEventListener("resize", updateAspectMode);
 }
 
-function create_chart(selector, { all_labels, month_labels, data }) {
+function create_chart(selector, { all_labels, data }) {
   // This hack allows us to draw shadow for the circles
   let draw = Chart.controllers.line.prototype.draw;
   Chart.controllers.line = Chart.controllers.line.extend({
@@ -90,7 +82,7 @@ function create_chart(selector, { all_labels, month_labels, data }) {
   });
 
   let ctx = document.querySelector(selector).getContext("2d");
-  return get_chart(ctx, data, all_labels, month_labels);
+  return get_chart(ctx, data, all_labels);
 }
 
 const DAY = 1000 * 60 * 60 * 24;
