@@ -532,12 +532,8 @@ function drawTextLine(ctx, text, cfg) {
 		if (text[0] == "!") {
 			let label = text.substr(4, text.indexOf('|') - 4);
 			let value = text.substr(text.indexOf('|') + 1);
-			if (isNaN(label)) {
-			  ctx.fillText(`\u2B24 ${label}: ${value}`, x, y, w);
-			} else {
-			  ctx.fillText(`\u2B24 ${value}`, x, y, w);
-			}
-			let category = isNaN(label) ? getCategoryForLabel(label) : Page.getCategories()[label];
+			ctx.fillText(`\u2B24 ${label}: ${value}`, x, y, w);
+			let category = getCategoryForLabel(label);
 			let color = State.theme.categories.colors[category];
 			ctx.fillStyle = color;
 			ctx.fillText("\u2B24", x, y, w);
@@ -630,6 +626,7 @@ helpers$1.extend(Label.prototype, {
 			borderColor: resolve([config.borderColor, null], context, index),
 			borderRadius: resolve([config.borderRadius, 0], context, index),
 			borderWidth: resolve([config.borderWidth, 0], context, index),
+			canvasWidth: context.chart.width,
 			clamp: resolve([config.clamp, false], context, index),
 			clip: resolve([config.clip, false], context, index),
 			color: color,
@@ -879,7 +876,7 @@ function coordinates(view, model, geometry) {
 
 	if (!vx && !vy) {
 		// if aligned center, we don't want to offset the center point
-		return {x: point.x, y: point.y};
+		return {x: keepInCanvas(point.x, geometry.w, model.canvasWidth), y: point.y};
 	}
 
 	var w = geometry.w;
@@ -902,9 +899,21 @@ function coordinates(view, model, geometry) {
 	dy += model.offset * vy;
 
 	return {
-		x: point.x + dx,
+		x: keepInCanvas(point.x + dx, w, model.canvasWidth),
 		y: point.y + dy
 	};
+}
+
+// Shift the label horizontally so that its frame, including the drop
+// shadow drawn by drawFrame(), is not cut by the edges of the canvas.
+function keepInCanvas(x, w, canvasWidth) {
+	var margin = 12;
+	if (!canvasWidth || w + margin * 2 > canvasWidth) {
+		return x;
+	}
+	return Math.min(
+		Math.max(x, w / 2 + margin),
+		canvasWidth - w / 2 - margin);
 }
 
 function collide(labels, collider) {

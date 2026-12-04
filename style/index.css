@@ -47,14 +47,56 @@ body {
   color: white;
 }
 
-body.dashboard #link-desc {
-  display: none;
-}
-
 #link-desc {
   margin: 0 auto;
   margin-top: 30px;
   padding-top: 30px;
   padding-left: 17px;
   width: auto;
+}
+
+#range-selector {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+  margin: 0 auto 8px;
+  font-family: var(--main-font-family);
+}
+
+#range-selector[hidden] {
+  display: none;
+}
+
+body.heightLimited #range-selector {
+  width: 160vh;
+}
+
+body.widthLimited #range-selector {
+  width: 90%;
+}
+
+#range-selector button {
+  font: inherit;
+  font-size: 14px;
+  color: var(--main-text-color);
+  background: none;
+  border: 1px solid #d7d7db;
+  border-radius: 4px;
+  padding: 2px 10px;
+  cursor: pointer;
+}
+
+#range-selector button:not(.active):hover {
+  background-color: #ededf0;
+}
+
+#range-selector button.active {
+  background-color: #0060df;
+  border-color: #0060df;
+  color: white;
+}
+
+#range-selector button:focus-visible {
+  outline: 2px solid #0a84ff;
+  outline-offset: 1px;
 }
