@@ -1,6 +1,6 @@
 {
-"date": "2026-12-02",
-"revision": "ee23a38e85",
+"date": "2026-12-04",
+"revision": "7a7c9bbedb",
 "data": [
 {
 "file": "en-US/browser/branding/official/brand.ftl",
@@ -204,7 +204,7 @@
 },
 {
 "file": "en-US/browser/browser/newtab/newtab.ftl",
-"count": 731
+"count": 734
 },
 {
 "file": "en-US/browser/browser/newtab/onboarding.ftl",
@@ -216,7 +216,7 @@
 },
 {
 "file": "en-US/browser/browser/originControls.ftl",
-"count": 18
+"count": 20
 },
 {
 "file": "en-US/browser/browser/pageInfo.ftl",
@@ -412,7 +412,7 @@
 },
 {
 "file": "en-US/browser/browser/termsofuse.ftl",
-"count": 6
+"count": 7
 },
 {
 "file": "en-US/browser/browser/textRecognition.ftl",
@@ -564,11 +564,11 @@
 },
 {
 "file": "en-US/devtools/client/inspector.ftl",
-"count": 21
+"count": 78
 },
 {
 "file": "en-US/devtools/client/inspector.properties",
-"count": 133
+"count": 73
 },
 {
 "file": "en-US/devtools/client/jsonview.properties",
@@ -640,7 +640,7 @@
 },
 {
 "file": "en-US/devtools/client/toolbox.properties",
-"count": 62
+"count": 60
 },
 {
 "file": "en-US/devtools/client/tooltips.ftl",
@@ -672,7 +672,7 @@
 },
 {
 "file": "en-US/devtools/shared/styleinspector.properties",
-"count": 72
+"count": 52
 },
 {
 "file": "en-US/devtools/shared/webconsole-commands.ftl",
@@ -799,12 +799,8 @@
 "count": 11
 },
 {
-"file": "en-US/security/manager/chrome/pipnss/nsserrors.properties",
-"count": 329
-},
-{
 "file": "en-US/security/manager/chrome/pipnss/pipnss.properties",
-"count": 55
+"count": 51
 },
 {
 "file": "en-US/security/manager/security/certificates/certManager.ftl",
@@ -827,18 +823,6 @@
 "count": 6
 },
 {
-"file": "en-US/toolkit/chrome/global-platform/mac/platformKeys.properties",
-"count": 6
-},
-{
-"file": "en-US/toolkit/chrome/global-platform/unix/platformKeys.properties",
-"count": 6
-},
-{
-"file": "en-US/toolkit/chrome/global-platform/win/platformKeys.properties",
-"count": 6
-},
-{
 "file": "en-US/toolkit/chrome/global/aboutStudies.properties",
 "count": 13
 },
@@ -857,10 +841,6 @@
 {
 "file": "en-US/toolkit/chrome/global/filepicker.properties",
 "count": 12
-},
-{
-"file": "en-US/toolkit/chrome/global/keys.properties",
-"count": 33
 },
 {
 "file": "en-US/toolkit/chrome/global/printdialog.properties",
@@ -948,7 +928,7 @@
 },
 {
 "file": "en-US/toolkit/toolkit/about/aboutProcesses.ftl",
-"count": 91
+"count": 95
 },
 {
 "file": "en-US/toolkit/toolkit/about/aboutProfiles.ftl",
@@ -992,7 +972,7 @@
 },
 {
 "file": "en-US/toolkit/toolkit/about/certviewer.ftl",
-"count": 77
+"count": 88
 },
 {
 "file": "en-US/toolkit/toolkit/about/config.ftl",
@@ -1093,6 +1073,10 @@
 {
 "file": "en-US/toolkit/toolkit/global/htmlForm.ftl",
 "count": 4
+},
+{
+"file": "en-US/toolkit/toolkit/global/keys.ftl",
+"count": 19
 },
 {
 "file": "en-US/toolkit/toolkit/global/mozBadge.ftl",
@@ -1228,7 +1212,7 @@
 },
 {
 "file": "en-US/toolkit/toolkit/neterror/nsserrors.ftl",
-"count": 331
+"count": 333
 },
 {
 "file": "en-US/toolkit/toolkit/passwordmgr/passwordmgr.ftl",
