@@ -1,6 +1,6 @@
 {
-"date": "2026-12-07",
-"revision": "dbe4d1b847",
+"date": "2026-12-09",
+"revision": "79ef9b8f93",
 "data": [
 {
 "file": "en-US/browser/branding/official/brand.ftl",
@@ -17,6 +17,10 @@
 {
 "file": "en-US/browser/browser/aboutLogins.ftl",
 "count": 158
+},
+{
+"file": "en-US/browser/browser/aboutNetError.ftl",
+"count": 12
 },
 {
 "file": "en-US/browser/browser/aboutPolicies.ftl",
@@ -64,7 +68,7 @@
 },
 {
 "file": "en-US/browser/browser/aiWindowContent.ftl",
-"count": 78
+"count": 77
 },
 {
 "file": "en-US/browser/browser/allTabsMenu.ftl",
@@ -128,7 +132,7 @@
 },
 {
 "file": "en-US/browser/browser/customizeMode.ftl",
-"count": 20
+"count": 15
 },
 {
 "file": "en-US/browser/browser/customkeys.ftl",
@@ -176,7 +180,7 @@
 },
 {
 "file": "en-US/browser/browser/ipProtection.ftl",
-"count": 198
+"count": 156
 },
 {
 "file": "en-US/browser/browser/jumpLists.ftl",
@@ -300,7 +304,7 @@
 },
 {
 "file": "en-US/browser/browser/preferences/preferences.ftl",
-"count": 717
+"count": 719
 },
 {
 "file": "en-US/browser/browser/preferences/selectBookmark.ftl",
@@ -368,7 +372,7 @@
 },
 {
 "file": "en-US/browser/browser/sidebar.ftl",
-"count": 111
+"count": 115
 },
 {
 "file": "en-US/browser/browser/sidebarMenu.ftl",
@@ -404,7 +408,7 @@
 },
 {
 "file": "en-US/browser/browser/tabbrowser.ftl",
-"count": 132
+"count": 134
 },
 {
 "file": "en-US/browser/browser/taskbartabs.ftl",
@@ -465,14 +469,6 @@
 {
 "file": "en-US/browser/chrome/browser/sitePermissions.properties",
 "count": 41
-},
-{
-"file": "en-US/browser/chrome/browser/uiDensity.properties",
-"count": 1
-},
-{
-"file": "en-US/browser/chrome/overrides/appstrings.properties",
-"count": 39
 },
 {
 "file": "en-US/browser/installer/custom.ftl",
@@ -687,14 +683,6 @@
 "count": 17
 },
 {
-"file": "en-US/dom/chrome/accessibility/AccessFu.properties",
-"count": 75
-},
-{
-"file": "en-US/dom/chrome/appstrings.properties",
-"count": 40
-},
-{
 "file": "en-US/dom/chrome/dom/dom.properties",
 "count": 257
 },
@@ -760,7 +748,7 @@
 },
 {
 "file": "en-US/dom/dom/accessible.ftl",
-"count": 50
+"count": 94
 },
 {
 "file": "en-US/dom/dom/deprecations.ftl",
@@ -772,7 +760,7 @@
 },
 {
 "file": "en-US/dom/dom/dom.ftl",
-"count": 8
+"count": 10
 },
 {
 "file": "en-US/dom/dom/form-validation.ftl",
@@ -916,7 +904,7 @@
 },
 {
 "file": "en-US/toolkit/toolkit/about/aboutNetworking.ftl",
-"count": 98
+"count": 97
 },
 {
 "file": "en-US/toolkit/toolkit/about/aboutPDF.ftl",
@@ -940,7 +928,7 @@
 },
 {
 "file": "en-US/toolkit/toolkit/about/aboutSupport.ftl",
-"count": 310
+"count": 311
 },
 {
 "file": "en-US/toolkit/toolkit/about/aboutTelemetry.ftl",
@@ -1204,7 +1192,7 @@
 },
 {
 "file": "en-US/toolkit/toolkit/neterror/netError.ftl",
-"count": 143
+"count": 178
 },
 {
 "file": "en-US/toolkit/toolkit/neterror/nsserrors.ftl",
