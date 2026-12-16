@@ -1,6 +1,6 @@
 {
-"date": "2026-12-15",
-"revision": "0a075ccfdf",
+"date": "2026-12-16",
+"revision": "4be2d223d1",
 "data": [
 {
 "file": "en-US/browser/branding/official/brand.ftl",
@@ -192,7 +192,7 @@
 },
 {
 "file": "en-US/browser/browser/menubar.ftl",
-"count": 111
+"count": 114
 },
 {
 "file": "en-US/browser/browser/migrationWizard.ftl",
@@ -668,7 +668,7 @@
 },
 {
 "file": "en-US/dom/chrome/dom/dom.properties",
-"count": 201
+"count": 184
 },
 {
 "file": "en-US/dom/chrome/layout/HtmlForm.properties",
@@ -707,14 +707,6 @@
 "count": 13
 },
 {
-"file": "en-US/dom/chrome/security/caps.properties",
-"count": 5
-},
-{
-"file": "en-US/dom/chrome/security/csp.properties",
-"count": 59
-},
-{
 "file": "en-US/dom/chrome/security/security.properties",
 "count": 107
 },
@@ -731,6 +723,10 @@
 "count": 96
 },
 {
+"file": "en-US/dom/dom/csp.ftl",
+"count": 57
+},
+{
 "file": "en-US/dom/dom/deprecations.ftl",
 "count": 60
 },
@@ -740,7 +736,7 @@
 },
 {
 "file": "en-US/dom/dom/dom.ftl",
-"count": 10
+"count": 27
 },
 {
 "file": "en-US/dom/dom/form-validation.ftl",
@@ -759,12 +755,16 @@
 "count": 2
 },
 {
+"file": "en-US/dom/dom/security.ftl",
+"count": 5
+},
+{
 "file": "en-US/dom/dom/xslt.ftl",
 "count": 34
 },
 {
 "file": "en-US/netwerk/necko.properties",
-"count": 54
+"count": 53
 },
 {
 "file": "en-US/netwerk/netwerk/necko.ftl",
@@ -880,7 +880,7 @@
 },
 {
 "file": "en-US/toolkit/toolkit/about/aboutLogging.ftl",
-"count": 88
+"count": 89
 },
 {
 "file": "en-US/toolkit/toolkit/about/aboutMozilla.ftl",
