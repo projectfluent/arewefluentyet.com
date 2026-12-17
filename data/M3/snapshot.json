@@ -1,6 +1,6 @@
 {
 "date": "2026-12-16",
-"revision": "4be2d223d1",
+"revision": "d1465cfe71",
 "data": [
 {
 "file": "en-US/browser/branding/official/brand.ftl",
@@ -408,7 +408,7 @@
 },
 {
 "file": "en-US/browser/browser/tabbrowser.ftl",
-"count": 135
+"count": 133
 },
 {
 "file": "en-US/browser/browser/taskbartabs.ftl",
@@ -487,7 +487,7 @@
 "count": 2
 },
 {
-"file": "en-US/browser/updater/updater.ini",
+"file": "en-US/browser/updater/updater.ftl",
 "count": 3
 },
 {
@@ -496,11 +496,7 @@
 },
 {
 "file": "en-US/devtools/client/accessibility.ftl",
-"count": 32
-},
-{
-"file": "en-US/devtools/client/accessibility.properties",
-"count": 57
+"count": 74
 },
 {
 "file": "en-US/devtools/client/animation-inspector.ftl",
@@ -516,6 +512,10 @@
 },
 {
 "file": "en-US/devtools/client/changes.ftl",
+"count": 13
+},
+{
+"file": "en-US/devtools/client/colorpicker.ftl",
 "count": 13
 },
 {
@@ -552,11 +552,11 @@
 },
 {
 "file": "en-US/devtools/client/inspector.ftl",
-"count": 78
+"count": 73
 },
 {
 "file": "en-US/devtools/client/inspector.properties",
-"count": 73
+"count": 71
 },
 {
 "file": "en-US/devtools/client/jsonview.properties",
@@ -631,10 +631,6 @@
 "count": 95
 },
 {
-"file": "en-US/devtools/shared/accessibility.properties",
-"count": 28
-},
-{
 "file": "en-US/devtools/shared/debugger-paused-reasons.ftl",
 "count": 18
 },
@@ -644,7 +640,7 @@
 },
 {
 "file": "en-US/devtools/shared/highlighters.ftl",
-"count": 14
+"count": 41
 },
 {
 "file": "en-US/devtools/shared/screenshot.properties",
@@ -795,10 +791,6 @@
 "count": 6
 },
 {
-"file": "en-US/toolkit/chrome/global/aboutStudies.properties",
-"count": 13
-},
-{
 "file": "en-US/toolkit/chrome/global/commonDialogs.properties",
 "count": 22
 },
@@ -909,6 +901,10 @@
 {
 "file": "en-US/toolkit/toolkit/about/aboutServiceWorkers.ftl",
 "count": 16
+},
+{
+"file": "en-US/toolkit/toolkit/about/aboutStudies.ftl",
+"count": 12
 },
 {
 "file": "en-US/toolkit/toolkit/about/aboutSupport.ftl",
