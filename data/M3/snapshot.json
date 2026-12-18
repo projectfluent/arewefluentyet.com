@@ -1,6 +1,6 @@
 {
-"date": "2026-12-16",
-"revision": "d1465cfe71",
+"date": "2026-12-18",
+"revision": "887ab0a342",
 "data": [
 {
 "file": "en-US/browser/branding/official/brand.ftl",
@@ -68,7 +68,7 @@
 },
 {
 "file": "en-US/browser/browser/aiWindowContent.ftl",
-"count": 77
+"count": 78
 },
 {
 "file": "en-US/browser/browser/allTabsMenu.ftl",
@@ -100,7 +100,7 @@
 },
 {
 "file": "en-US/browser/browser/browser.ftl",
-"count": 632
+"count": 646
 },
 {
 "file": "en-US/browser/browser/browserContext.ftl",
@@ -272,7 +272,7 @@
 },
 {
 "file": "en-US/browser/browser/preferences/connection.ftl",
-"count": 28
+"count": 27
 },
 {
 "file": "en-US/browser/browser/preferences/containers.ftl",
@@ -304,7 +304,7 @@
 },
 {
 "file": "en-US/browser/browser/preferences/preferences.ftl",
-"count": 715
+"count": 708
 },
 {
 "file": "en-US/browser/browser/preferences/selectBookmark.ftl",
@@ -324,7 +324,7 @@
 },
 {
 "file": "en-US/browser/browser/profiles.ftl",
-"count": 176
+"count": 153
 },
 {
 "file": "en-US/browser/browser/protections.ftl",
@@ -460,7 +460,7 @@
 },
 {
 "file": "en-US/browser/chrome/browser/browser.properties",
-"count": 53
+"count": 39
 },
 {
 "file": "en-US/browser/chrome/browser/search.properties",
@@ -676,11 +676,7 @@
 },
 {
 "file": "en-US/dom/chrome/layout/css.properties",
-"count": 47
-},
-{
-"file": "en-US/dom/chrome/layout/layout_errors.properties",
-"count": 19
+"count": 2
 },
 {
 "file": "en-US/dom/chrome/layout/printing.properties",
@@ -741,6 +737,10 @@
 {
 "file": "en-US/dom/dom/htmlparser.ftl",
 "count": 131
+},
+{
+"file": "en-US/dom/dom/layout.ftl",
+"count": 65
 },
 {
 "file": "en-US/dom/dom/manifest.ftl",
@@ -819,16 +819,8 @@
 "count": 15
 },
 {
-"file": "en-US/toolkit/chrome/mozapps/profile/profileSelection.properties",
-"count": 37
-},
-{
 "file": "en-US/toolkit/chrome/mozapps/update/updates.properties",
 "count": 32
-},
-{
-"file": "en-US/toolkit/chrome/passwordmgr/passwordmgr.properties",
-"count": 8
 },
 {
 "file": "en-US/toolkit/chrome/places/places.properties",
@@ -1004,7 +996,7 @@
 },
 {
 "file": "en-US/toolkit/toolkit/global/createProfileWizard.ftl",
-"count": 13
+"count": 20
 },
 {
 "file": "en-US/toolkit/toolkit/global/cspErrors.ftl",
@@ -1104,7 +1096,11 @@
 },
 {
 "file": "en-US/toolkit/toolkit/global/profileSelection.ftl",
-"count": 12
+"count": 29
+},
+{
+"file": "en-US/toolkit/toolkit/global/profileStartup.ftl",
+"count": 10
 },
 {
 "file": "en-US/toolkit/toolkit/global/resetProfile.ftl",
@@ -1160,7 +1156,7 @@
 },
 {
 "file": "en-US/toolkit/toolkit/main-window/autocomplete.ftl",
-"count": 23
+"count": 28
 },
 {
 "file": "en-US/toolkit/toolkit/main-window/findbar.ftl",
@@ -1180,7 +1176,7 @@
 },
 {
 "file": "en-US/toolkit/toolkit/passwordmgr/passwordmgr.ftl",
-"count": 12
+"count": 13
 },
 {
 "file": "en-US/toolkit/toolkit/payments/payments.ftl",
