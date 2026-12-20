@@ -1,5 +1,5 @@
 import argparse
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 import os
 
 from milestone1 import Milestone1
@@ -35,8 +35,15 @@ def is_switch_to_revision_required(milestones: Milestones, source: Source, date)
 
 def update_milestones_for_revision(
         source: Source, milestones: Milestones, revision, use_current_revision):
+    if use_current_revision:
+        # Date the snapshot by when the data is collected (UTC), not by the
+        # revision's commit date. The tip of the repository is often a commit
+        # from the previous day, which would replace the previous snapshot
+        # instead of adding a new one.
+        rev_date = datetime.now(timezone.utc).date()
+    else:
+        rev_date = source.get_revision_date(revision)
     for milestone in milestones:
-        rev_date = source.get_revision_date(revision, use_current_revision)
         if not use_current_revision:
             milestone_last_date = milestone.get_last_date()
             if milestone_last_date and rev_date <= milestone_last_date:
@@ -76,7 +83,7 @@ def main(use_current_revision, source: Source, milestones: Milestones):
             next_revision = source.pick_next_revision(next_date)
             if next_revision == current_revision:
                 break
-            next_rev_date = source.get_revision_date(next_revision, False)
+            next_rev_date = source.get_revision_date(next_revision)
 
             if not next_date or next_rev_date < next_date:
                 print(

@@ -83,7 +83,7 @@ $ python3 awfy/src/arewefluentyet/aggregate.py -m M1 -m M3 --mc mozilla-unified 
 
 - Similarly, passing `-m M2` will enable the `M2` milestone (covered in next section).
 - Alternatively, `-m all` will enable all three milestones.
-- If you want to just collect data from the current revision, `--use-current-revision` will do just that.
+- If you want to just collect data from the current revision, `--use-current-revision` will do just that. The data is recorded under today's date (UTC), replacing any data already collected today.
 - A `--dry-run` is also available for testing purposes.
 
 Go ahead and try updating `M1` and `M3` with the command above.
