@@ -13,34 +13,18 @@ async function prepare_data(url) {
   let categoriesWithData = new Set();
 
   for (let { date, data } of snapshots) {
-    let total = Object.values(data).reduce((a, b) => a + b);
-    let snapshot = data;
-
-    for (let [extension, count] of Object.entries(data)) {
+    for (let extension of Object.keys(data)) {
       if (Page.getCategories().includes(extension)) {
         categoriesWithData.add(extension);
       }
     }
-    let new_label = new Date(date);
-    all_labels.push(new_label);
-    for (let [format, count] of Object.entries(snapshot)) {
-      if (all_points.hasOwnProperty(format)) {
-        all_points[format].push(count);
-      } else {
-        all_points[format] = [count];
-      }
-    }
-  }
-
-  let len = 0;
-  for (let cat of Object.values(all_points)) {
-    if (cat.length > len) {
-      len = cat.length;
-    }
-  }
-  for (let cat of Object.values(all_points)) {
-    for (let i = 0; i < len - cat.length; i++) {
-      cat.push(0);
+    all_labels.push(new Date(date));
+    // Push a value for every category in every snapshot, so that all
+    // datasets have the same length and stay aligned with the labels, even
+    // when a format is missing from some snapshots (e.g. after its last file
+    // was removed).
+    for (let category of Page.getCategories()) {
+      all_points[category].push(data[category] ?? 0);
     }
   }
 
